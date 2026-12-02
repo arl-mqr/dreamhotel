@@ -1,0 +1,180 @@
+/* 基礎設定與 RWD 盒子模型 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background-color: #FAF8F5; /* 高級米白底色 */
+  color: #1E242B;            /* 深炭灰文字（文字外觀 1） */
+  line-height: 1.6;
+}
+
+/* 頂部導覽列 */
+header {
+  background-color: #141B29; /* 深邃午夜藍 */
+  color: #FFFFFF;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #D4AF37;            /* 香檳金標題（文字外觀 2） */
+  letter-spacing: 2px;
+}
+
+nav a {
+  color: #E0E0E0;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #D4AF37;
+}
+
+/* 首頁橫幅區塊 */
+.hero {
+  background-color: #1E2738;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 60px 20px;
+  border-bottom: 4px solid #D4AF37;
+}
+
+.hero h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  letter-spacing: 3px;
+}
+
+.hero p {
+  color: #CBD5E1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* 主要內容容器 */
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 30px;
+  color: #141B29;
+}
+
+/* 房間卡片網格排版 */
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 電腦版一排 3 張卡片 */
+  gap: 25px;
+}
+
+.room-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E0D8;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 關鍵：自動將任何圖片裁切成 1:1 正方形 */
+.room-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  background-color: #EAE6DF; /* 還沒放圖片時的預設底色 */
+}
+
+/* 卡片下方：房間介紹與訂房按鍵 */
+.room-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.room-info h3 {
+  font-size: 20px;
+  color: #141B29;
+  margin-bottom: 8px;
+}
+
+.room-desc {
+  font-size: 14px;
+  color: #555555;
+  margin-bottom: 16px;
+  flex-grow: 1; /* 讓文字區塊自動撐開，確保最下面的價格與按鈕永遠對齊 */
+}
+
+.room-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #B48A28;            /* 金棕色價格字體（文字外觀 3） */
+  margin-bottom: 14px;
+}
+
+.btn-book {
+  display: block;
+  text-align: center;
+  background-color: #141B29;
+  color: #D4AF37;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: background-color 0.3s;
+}
+
+.btn-book:hover {
+  background-color: #2A3854;
+}
+
+/* 底部版權列 */
+footer {
+  background-color: #141B29;
+  color: #94A3B8;
+  text-align: center;
+  padding: 25px 20px;
+  margin-top: 60px;
+  font-size: 13px;
+}
+
+/* RWD 響應式設計：平板與手機版自動調整欄數 */
+@media (max-width: 900px) {
+  .room-grid {
+    grid-template-columns: repeat(2, 1fr); /* 平板變 2 欄 */
+  }
+}
+
+@media (max-width: 600px) {
+  .room-grid {
+    grid-template-columns: 1fr; /* 手機變 1 欄 */
+  }
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  nav a {
+    margin: 0 10px;
+  }
+}

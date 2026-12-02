@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>立即訂房 | 白日夢酒店 DREAM HOTEL</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .card-box {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E0D8;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-box h2 {
+      font-size: 20px;
+      color: #141B29;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #D4AF37;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      font-weight: bold;
+      color: #141B29;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #1E242B;
+      background-color: #FAF8F5;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #D4AF37;
+      background-color: #FFFFFF;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #F0ECE3;
+      font-size: 14px;
+      color: #555555;
+    }
+
+    .summary-row span:last-child {
+      font-weight: bold;
+      color: #141B29;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      margin-top: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #141B29;
+    }
+
+    .summary-total .total-amount {
+      font-size: 24px;
+      color: #B48A28;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 22px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .success-box {
+      display: none;
+      margin-top: 25px;
+      background-color: #141B29;
+      color: #FFFFFF;
+      border-left: 5px solid #D4AF37;
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .success-box h3 {
+      color: #D4AF37;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .success-box p {
+      font-size: 14px;
+      color: #E2E8F0;
+      margin-bottom: 6px;
+    }
+
+    .booking-code {
+      display: inline-block;
+      background-color: rgba(212, 175, 55, 0.15);
+      border: 1px solid #D4AF37;
+      color: #D4AF37;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 15px;
+      margin: 6px 0 12px;
+    }
+
+    @media (max-width: 900px) {
+      .booking-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">DREAM HOTEL</div>
+    <nav>
+      <a href="index.html">酒店首頁</a>
+      <a href="rooms.html">房型一覽</a>
+      <a href="facilities.html">尊尚設施</a>
+      <a href="booking.html">立即訂房</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>尊尚套房線上預訂</h1>
+    <p>填寫您的入住細節，我們將為您鎖定專屬的夢境維度與席位。</p>
+  </section>
+
+  <main class="container">
+    <div class="booking-layout">
+
+      <!-- 左側：訂房資料表單 -->
+      <div class="card-box">
+        <h2>填寫預訂資訊</h2>
+        <form id="bookingForm">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="roomSelect">選擇入住房型</label>
+              <select id="roomSelect" name="roomSelect">
+                <option value="1" data-price="1" data-name="1. 雲朵房">1. 雲朵房（HK$ 1 / 晚）</option>
+                <option value="2" data-price="2" data-name="2. 雨中木屋">2. 雨中木屋（HK$ 2 / 晚）</option>
+                <option value="3" data-price="3" data-name="3. 深海房">3. 深海房（HK$ 3 / 晚）</option>
+                <option value="4" data-price="5" data-name="4. 白日夢">4. 白日夢（HK$ 5 / 晚 - 平平無奇超大床，想啥夢啥）</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="checkin">入住日期</label>
+              <input type="date" id="checkin" name="checkin" required>
+            </div>
+
+            <div class="form-group">
+              <label for="nights">入住晚數</label>
+              <input type="number" id="nights" name="nights" min="1" max="30" value="1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="roomsCount">預訂間數</label>
+              <input type="number" id="roomsCount" name="roomsCount" min="1" max="10" value="1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="guests">入住人數（不限年齡）</label>
+              <input type="number" id="guests" name="guests" min="1" max="20" value="1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="guestName">住客姓名</label>
+              <input type="text" id="guestName" name="guestName" placeholder="請輸入您的稱呼" required>
+            </div>
+
+            <div class="form-group">
+              <label for="guestEmail">聯絡電郵</label>
+              <input type="email" id="guestEmail" name="guestEmail" placeholder="example@dreamhotel.com" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="specialRequest">夢境客製化備註（選填）</label>
+              <textarea id="specialRequest" name="specialRequest" rows="3" placeholder="例如：希望雲朵房今晚出現極光、雨中木屋調高壁爐溫度，或指定白日夢主題..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-book btn-submit">確認送出預訂</button>
+        </form>
+
+        <!-- 預訂成功確認訊息 -->
+        <div id="successBox" class="success-box">
+          <h3>✨ 預訂已成功確認</h3>
+          <div>專屬預訂編號：<span class="booking-code" id="resCode">DH-20260000</span></div>
+          <p id="resDetail"></p>
+          <p id="resTotal"></p>
+          <p style="margin-top: 10px; color: #CBD5E1;">感謝您選擇白日夢酒店 DREAM HOTEL，請於指定入住日期閉上雙眼即可辦理快速入夢登記。</p>
+        </div>
+      </div>
+
+      <!-- 右側：即時費用試算明細（零稅收） -->
+      <div class="card-box">
+        <h2>預訂費用明細</h2>
+        <div class="summary-row">
+          <span>選擇房型</span>
+          <span id="sumRoom">1. 雲朵房</span>
+        </div>
+        <div class="summary-row">
+          <span>每晚單價</span>
+          <span id="sumUnit">HK$ 1</span>
+        </div>
+        <div class="summary-row">
+          <span>入住晚數</span>
+          <span id="sumNights">1 晚</span>
+        </div>
+        <div class="summary-row">
+          <span>預訂間數</span>
+          <span id="sumRooms">1 間</span>
+        </div>
+        <div class="summary-row">
+          <span>入住人數</span>
+          <span id="sumGuests">1 位</span>
+        </div>
+        <div class="summary-total">
+          <span>預訂總額</span>
+          <span class="total-amount" id="sumTotal">HK$ 1</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>白日夢酒店 Dream Hotel ｜ 地址：平流層第 9 區雲端大道 404 號</p>
+    <p>© 2026 Dream Hotel Web Design Project. 僅供網頁設計作業展示用途。</p>
+  </footer>
+
+  <script>
+    const roomSelect = document.getElementById('roomSelect');
+    const checkinInput = document.getElementById('checkin');
+    const nightsInput = document.getElementById('nights');
+    const roomsCountInput = document.getElementById('roomsCount');
+    const guestsInput = document.getElementById('guests');
+    const bookingForm = document.getElementById('bookingForm');
+    const successBox = document.getElementById('successBox');
+
+    // 預設入住日期為今天
+    const today = new Date().toISOString().split('T')[0];
+    checkinInput.value = today;
+    checkinInput.min = today;
+
+    // 支援網址參數自動帶入房型，例如 booking.html?room=4
+    const urlParams = new URLSearchParams(window.location.search);
+    const roomParam = urlParams.get('room');
+    if (roomParam && ['1', '2', '3', '4'].includes(roomParam)) {
+      roomSelect.value = roomParam;
+    }
+
+    // 即時計算總額（無任何稅收或附加費）
+    function calculateTotal() {
+      const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+      const roomName = selectedOption.getAttribute('data-name');
+      const unitPrice = parseInt(selectedOption.getAttribute('data-price'), 10);
+      const nights = Math.max(1, parseInt(nightsInput.value, 10) || 1);
+      const rooms = Math.max(1, parseInt(roomsCountInput.value, 10) || 1);
+      const guests = Math.max(1, parseInt(guestsInput.value, 10) || 1);
+
+      const total = unitPrice * nights * rooms;
+
+      document.getElementById('sumRoom').textContent = roomName;
+      document.getElementById('sumUnit').textContent = 'HK$ ' + unitPrice;
+      document.getElementById('sumNights').textContent = nights + ' 晚';
+      document.getElementById('sumRooms').textContent = rooms + ' 間';
+      document.getElementById('sumGuests').textContent = guests + ' 位';
+      document.getElementById('sumTotal').textContent = 'HK$ ' + total;
+
+      return { roomName, nights, rooms, guests, total };
+    }
+
+    roomSelect.addEventListener('change', calculateTotal);
+    nightsInput.addEventListener('input', calculateTotal);
+    roomsCountInput.addEventListener('input', calculateTotal);
+    guestsInput.addEventListener('input', calculateTotal);
+
+    calculateTotal();
+
+    // 表單送出處理
+    bookingForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const summary = calculateTotal();
+      const guestName = document.getElementById('guestName').value.trim();
+      const checkinDate = checkinInput.value;
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById('resCode').textContent = 'DH-' + randomNum;
+      document.getElementById('resDetail').textContent =
+        `尊貴的 ${guestName}，您已成功預訂「${summary.roomName}」${summary.rooms} 間（共 ${summary.guests} 位入住），入住日期為 ${checkinDate}，共 ${summary.nights} 晚。`;
+      document.getElementById('resTotal').textContent =
+        `應付總額：HK$ ${summary.total}（無任何稅項及附加費）`;
+
+      successBox.style.display = 'block';
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+
+</body>
+</html>

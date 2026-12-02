@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DREAM HOTEL 白日夢酒店 | 酒店首頁</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero-eyebrow {
+      font-size: 13px;
+      letter-spacing: 4px;
+      color: #D4AF37;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background-color: #D4AF37;
+      color: #141B29;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 4px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: opacity 0.3s;
+    }
+
+    .btn-gold:hover {
+      opacity: 0.9;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid #D4AF37;
+      color: #D4AF37;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 4px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .btn-outline:hover {
+      background-color: #D4AF37;
+      color: #141B29;
+    }
+
+    .about-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E0D8;
+      border-top: 4px solid #D4AF37;
+      border-radius: 8px;
+      padding: 40px 35px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 50px;
+    }
+
+    .about-card h2 {
+      font-size: 24px;
+      color: #141B29;
+      margin-bottom: 18px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .about-card p {
+      color: #444444;
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 16px;
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+      padding-top: 25px;
+      border-top: 1px solid #EAE6DF;
+    }
+
+    .highlight-box {
+      text-align: center;
+      padding: 15px;
+      background-color: #FAF8F5;
+      border-radius: 6px;
+      border: 1px solid #E5E0D8;
+    }
+
+    .highlight-box h4 {
+      color: #141B29;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .highlight-box p {
+      font-size: 13px;
+      color: #666666;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .room-badge {
+      display: inline-block;
+      font-size: 12px;
+      color: #B48A28;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .info-panel {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E0D8;
+      border-left: 4px solid #D4AF37;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .info-panel h3 {
+      font-size: 20px;
+      color: #141B29;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #EAE6DF;
+    }
+
+    .info-list {
+      list-style: none;
+    }
+
+    .info-list li {
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: #333333;
+      line-height: 1.7;
+    }
+
+    .info-label {
+      font-weight: bold;
+      color: #141B29;
+      display: inline-block;
+      min-width: 115px;
+    }
+
+    .contact-highlight {
+      color: #B48A28;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .contact-highlight:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 800px) {
+      .about-highlights,
+      .featured-grid,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">DREAM HOTEL</div>
+    <nav>
+      <a href="index.html">酒店首頁</a>
+      <a href="rooms.html">房型一覽</a>
+      <a href="facilities.html">尊尚設施</a>
+      <a href="booking.html">立即訂房</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-eyebrow">FIVE-STAR SANCTUARY</div>
+    <h1>白日夢酒店 DREAM HOTEL</h1>
+    <p>一座介乎現實與想像之間的五星級靜謐殿堂，為每一位渴望暫別繁囂的旅人，提供最純粹、無拘束的專屬棲息空間。</p>
+    <div class="hero-actions">
+      <a href="booking.html" class="btn-gold">立即預訂客房</a>
+      <a href="rooms.html" class="btn-outline">瀏覽全部房型</a>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="about-card">
+      <h2>關於白日夢酒店</h2>
+      <p>
+        白日夢酒店（DREAM HOTEL）秉持「無拘無束、回歸純粹休憩」的品牌哲學，將傳統五星級奢華款待與超現實空間美學融為一體。無論您是想在雲端憑藉想像變換天空景色、於雨林木屋隨意念調節雨聲大小，亦或在全透明深海房間中欣賞奇幻生物游弋，本酒店皆為您量身打造最理想的一方天地。
+      </p>
+      <p>
+        我們打破傳統酒店的繁瑣限制：全館不設任何年齡門檻，歡迎所有年齡層的旅客自由預訂與入住；同時，凡是在白日夢酒店的人，均可免費使用酒店內的所有設施與服務，享受零負擔的尊尚款待。
+      </p>
+
+      <div class="about-highlights">
+        <div class="highlight-box">
+          <h4>自由入住</h4>
+          <p>不設任何年齡限制，歡迎學生、青少年及所有旅客隨時預訂。</p>
+        </div>
+        <div class="highlight-box">
+          <h4>全館服務免費暢享</h4>
+          <p>凡是在白日夢酒店的人，皆可免費使用水療、泳池與全部設施。</p>
+        </div>
+        <div class="highlight-box">
+          <h4>純粹無壓定價</h4>
+          <p>所有房型明碼實價，零稅收、零隱藏附加費，安心入住。</p>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">精選四大主題客房</h2>
+    <section class="featured-grid">
+      <article class="room-card">
+        <div class="room-info">
+          <span class="room-badge">SIGNATURE SUITE 01</span>
+          <h3>1. 雲朵房</h3>
+          <p class="room-desc">懸浮於高空雲海之上，只需憑藉想像就能隨心調節天氣，甚至將腦海裡想像出的任何景色真實呈現在窗外。</p>
+          <div class="room-price">HK$ 1 / 晚</div>
+          <a href="booking.html?room=1" class="btn-book">立即預訂</a>
+        </div>
+      </article>
+
+      <article class="room-card">
+        <div class="room-info">
+          <span class="room-badge">SIGNATURE SUITE 02</span>
+          <h3>2. 雨中木屋</h3>
+          <p class="room-desc">隱身於靜謐森林之中，伴隨天然雪松木香，只要靠想像便能自由改變窗外雨勢的大小，從微風細雨到傾盆驟雨皆隨心所欲。</p>
+          <div class="room-price">HK$ 2 / 晚</div>
+          <a href="booking.html?room=2" class="btn-book">立即預訂</a>
+        </div>
+      </article>
+
+      <article class="room-card">
+        <div class="room-info">
+          <span class="room-badge">SIGNATURE SUITE 03</span>
+          <h3>3. 深海房</h3>
+          <p class="room-desc">整座房間本身即為全透明設計，置身蔚藍深海寂靜處，零死角欣賞發光水母、鯨魚等各種各樣奇幻的深海動物在身邊游弋。</p>
+          <div class="room-price">HK$ 3 / 晚</div>
+          <a href="booking.html?room=3" class="btn-book">立即預訂</a>
+        </div>
+      </article>
+
+      <article class="room-card">
+        <div class="room-info">
+          <span class="room-badge">SIGNATURE SUITE 04</span>
+          <h3>4. 白日夢</h3>
+          <p class="room-desc">配備平平無奇的超大純白睡床，只要躺上去放鬆閉眼，心裡想什麼就能夢到什麼，隨心切換任何專屬夢境。</p>
+          <div class="room-price">HK$ 5 / 晚</div>
+          <a href="booking.html?room=4" class="btn-book">立即預訂</a>
+        </div>
+      </article>
+    </section>
+
+    <h2 class="section-title">酒店詳細資訊與諮詢</h2>
+    <section class="info-grid">
+      <div class="info-panel">
+        <h3>入住與服務資訊</h3>
+        <ul class="info-list">
+          <li><span class="info-label">酒店位置：</span>雲端邊界大道 0 號</li>
+          <li><span class="info-label">入住 / 退房：</span>24 小時全天候隨時辦理入住，享彈性延遲退房</li>
+          <li><span class="info-label">住客資格：</span>全齡友善，無任何年齡限制，歡迎自由預訂</li>
+          <li><span class="info-label">設施使用權：</span>凡是在白日夢酒店的人，均可免費使用所有服務</li>
+          <li><span class="info-label">收費說明：</span>房價即為最終實付金額，免收一切稅項及服務費</li>
+        </ul>
+      </div>
+
+      <div class="info-panel">
+        <h3>禮賓部諮詢與聯絡</h3>
+        <ul class="info-list">
+          <li><span class="info-label">禮賓服務時間：</span>每日 00:00 – 24:00（全年無休）</li>
+          <li><span class="info-label">禮賓諮詢專線：</span><a href="tel:27567799" class="contact-highlight">2756 7799</a></li>
+          <li><span class="info-label">官方諮詢電郵：</span><a href="mailto:Dream Hotel@arlmqr" class="contact-highlight">Dream Hotel@arlmqr</a></li>
+          <li><span class="info-label">團體與包場：</span>歡迎透過電話或電郵洽詢專屬夢境定制安排</li>
+          <li><span class="info-label">線上預訂通道：</span>點擊下方按鈕即可即時計算房費並鎖定客房</li>
+        </ul>
+        <div style="margin-top: 20px;">
+          <a href="booking.html" class="btn-book">前往線上訂房系統</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 DREAM HOTEL 白日夢酒店. 版權所有。</p>
+    <p style="margin-top: 6px;">禮賓專線：2756 7799 ｜ 諮詢電郵：Dream Hotel@arlmqr</p>
+  </footer>
+
+</body>
+</html>

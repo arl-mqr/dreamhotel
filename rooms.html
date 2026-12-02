@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>房型一覽 | 白日夢酒店 DREAM HOTEL</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .promo-banner {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E0D8;
+      border-left: 5px solid #D4AF37;
+      border-radius: 8px;
+      padding: 25px 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .promo-banner h3 {
+      font-size: 20px;
+      color: #141B29;
+      margin-bottom: 10px;
+    }
+
+    .promo-banner p {
+      color: #444444;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .rooms-grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    @media (max-width: 768px) {
+      .rooms-grid-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">DREAM HOTEL</div>
+    <nav>
+      <a href="index.html">酒店首頁</a>
+      <a href="rooms.html">房型一覽</a>
+      <a href="facilities.html">尊尚設施</a>
+      <a href="booking.html">立即訂房</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>全館奇幻房型一覽</h1>
+    <p>「每一扇房門背後，都是一個不受現實物理規則束縛的獨立維度。」</p>
+  </section>
+
+  <main class="container">
+
+    <section class="promo-banner">
+      <h3>✨ 本季夢境入住禮遇</h3>
+      <p>即日起預訂任意房型，均可免費使用酒店內的所有設施與服務，並享彈性延遲退房禮遇。凡連續入住兩晚以上，更可獲贈 <strong>「白日夢」特製雲朵枕頭</strong> 一對，誠邀您隨時展開專屬夢境之旅。</p>
+    </section>
+
+    <h2 class="section-title">房型詳細介紹</h2>
+    <section class="rooms-grid-2col">
+      <article class="room-card">
+        <img src="images/room1.jpg" alt="1. 雲朵房" class="room-img">
+        <div class="room-info">
+          <h3>1. 雲朵房</h3>
+          <p class="room-desc">懸浮於高空雲海之中，床鋪由軟綿綿的積雨雲製成，無需任何開關，單靠想像就能隨意調控天氣，並把想像中的絕美景色直接呈現在眼前。</p>
+          <div class="room-price">HK$ 1 / 晚</div>
+          <a href="booking.html?room=1" class="btn-book">立即預訂</a>
+        </div>
+      </article>
+
+      <article class="room-card">
+        <img src="images/room2.jpg" alt="2. 雨中木屋" class="room-img">
+        <div class="room-info">
+          <h3>2. 雨中木屋</h3>
+          <p class="room-desc">藏身於森林深處的溫暖乾燥原木屋，只需在腦海中想像，就能隨心調整窗外雨滴的大小與節奏，享受最貼合心情的療癒雨聲。</p>
+          <div class="room-price">HK$ 2 / 晚</div>
+          <a href="booking.html?room=2" class="btn-book">立即預訂</a>
+        </div>
+      </article>
+
+      <article class="room-card">
+        <img src="images/room3.jpg" alt="3. 深海房" class="room-img">
+        <div class="room-info">
+          <h3>3. 深海房</h3>
+          <p class="room-desc">整間客房本身就是全透明的深海空間，全無水壓困擾，躺臥在床上便能 360 度看到發光水母、巨型鯨魚與各種各樣珍稀深海動物在四周悠游。</p>
+          <div class="room-price">HK$ 3 / 晚</div>
+          <a href="booking.html?room=3" class="btn-book">立即預訂</a>
+        </div>
+      </article>
+
+      <article class="room-card">
+        <img src="images/room4.jpg" alt="4. 白日夢" class="room-img">
+        <div class="room-info">
+          <h3>4. 白日夢</h3>
+          <p class="room-desc">只有一張超級大的純白睡床，表面看著平平無奇，但只要躺上去，腦海裡想什麼就能夢到什麼，完全不受現實規則限制。</p>
+          <div class="room-price">HK$ 5 / 晚</div>
+          <a href="booking.html?room=4" class="btn-book">立即預訂</a>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 DREAM HOTEL 白日夢酒店. 版權所有。</p>
+    <p style="margin-top: 6px;">禮賓專線：2756 7799 ｜ 諮詢電郵：Dream Hotel@arlmqr</p>
+  </footer>
+
+</body>
+</html>
